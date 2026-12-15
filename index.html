@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Reminders</title>
+<meta name="claude:search" content="Little Reminders is a gentle, energy-adaptive daily habit tracker. Pick High, Medium or Low energy and your habits and workouts shrink or grow to fit; check off non-negotiables, set a main focus, and write short morning and night reflections. Soft pastel journal look, mobile-first, no streaks or guilt. Similar to a mood-based habit tracker or self-care journal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Lobster&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9FC;--card:#FFFFFF;--lil:#F5F1FA;--bd:#E8E1F0;--ink:#2B2633;--mu:#6E657A;--a:#B59CE6;--ai:#2B213D;--serif:'Playfair Display',Georgia,serif;--script:'Lobster','Brush Script MT',cursive;--sans:'Roboto',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[data-e=high]{--a:#88C9A1;--ai:#1E3A2B}
+[data-e=medium]{--a:#B59CE6;--ai:#2B213D}
+[data-e=low]{--a:#F2A7C3;--ai:#3D1F2B}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17141D;--card:#221E2B;--lil:#2A2434;--bd:#3A3347;--ink:#F1EEF6;--mu:#B3A9C2;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17141D;--card:#221E2B;--lil:#2A2434;--bd:#3A3347;--ink:#F1EEF6;--mu:#B3A9C2;color-scheme:dark}
+*{box-sizing:border-box;margin:0;transition:background-color .5s ease,border-color .5s ease,color .5s ease,opacity .3s,transform .3s}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:22px 16px 56px;display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.logo{font:600 30px/1.1 var(--serif);letter-spacing:-.01em}
+.hi{font:400 18px/1.4 var(--serif);margin-top:6px}
+.hi i{display:block;font:400 15px var(--sans);color:var(--mu)}
+.date{font-size:13px;color:var(--mu)}
+.chips{display:flex;gap:8px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:8px 14px;font-weight:600;font-size:13px}
+.chip:hover{background:var(--lil)}
+.pills{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:20px}
+.pill{border:0;background:transparent;color:var(--mu);border-radius:15px;padding:12px 4px;font-weight:600;font-size:13px;line-height:1.2}
+.pill::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--a);margin-right:6px}
+.pill[aria-checked=true]{background:var(--a);color:var(--ai);box-shadow:0 2px 10px color-mix(in srgb,var(--a),transparent 55%)}
+.pill[aria-checked=true]::before{background:var(--ai)}
+.banner{background:var(--a);color:var(--ai);border-radius:18px;padding:16px 18px;font:400 22px/1.35 var(--script)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px 18px}
+.lilac{background:var(--lil)}
+.ch{display:flex;justify-content:space-between;align-items:center}
+h2{font:600 17px var(--serif)}
+.sub{font-size:13px;color:var(--mu)}
+.link{background:none;border:0;font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.row{position:relative;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--bd);cursor:pointer}
+.ch+div .row:first-child{border-top:0}
+.row input{position:absolute;opacity:0;width:24px;height:24px}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid color-mix(in srgb,var(--a),var(--ink) 30%)}
+.row input:checked+.box{background:var(--a);border-color:var(--a)}
+.row input:checked+.box::after{content:"✓";display:grid;place-items:center;height:100%;color:var(--ai);font-weight:700;font-size:14px}
+.row input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.txt b{font-weight:600}
+.txt small{display:block;font-size:12px;color:var(--mu)}
+.done .txt{opacity:.6}
+.empty{color:var(--mu);font-size:14px;padding-top:8px}
+input:not([type=checkbox]),textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--bd);border-radius:14px;padding:12px 14px}
+#focus{margin-top:10px}
+details summary{cursor:pointer;font:600 17px var(--serif)}
+.nr{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
+.nr input[type=time]{width:auto;padding:8px 10px}
+.nr input[type=checkbox]{accent-color:var(--a)}
+.nr p{grid-column:1/-1;font:400 18px/1.35 var(--script);color:var(--mu)}
+.prog{text-align:center;font:400 18px var(--script);color:var(--mu)}
+.ov{position:fixed;inset:0;background:rgba(43,38,51,.5);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:90%;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;animation:up .3s ease}
+.sheet h2{font:500 23px/1.25 var(--serif)}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@media(min-width:600px){.ov{align-items:center}.sheet{border-radius:24px}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ecard{border:2px solid transparent;border-radius:16px;padding:18px 6px;background:var(--a);color:var(--ai);font-weight:700;font-size:14px;opacity:.55;transform:scale(.96)}
+.ecard small{display:block;font-weight:500;font-size:12px;margin-top:4px}
+.ecard[aria-pressed=true]{opacity:1;transform:scale(1);border-color:var(--ai)}
+.btn{background:var(--a);color:var(--ai);border:0;border-radius:14px;padding:13px;font-weight:700}
+.ghost{background:transparent;border:1px solid var(--bd);border-radius:14px;padding:12px;font-weight:600}
+.acts{display:flex;gap:8px}.acts>*{flex:1}
+.wins{display:flex;flex-wrap:wrap;gap:8px}
+.wp{border:1.5px solid var(--bd);background:var(--lil);border-radius:99px;padding:9px 14px;font-weight:600;font-size:13px}
+.wp[aria-pressed=true]{background:var(--a);color:var(--ai);border-color:var(--a)}
+.er{display:flex;gap:8px;align-items:center}
+.eh{display:grid;gap:8px;padding:12px;background:var(--lil);border-radius:16px;margin-bottom:10px}
+.tier{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.tier span{background:var(--a);color:var(--ai);border-radius:99px;padding:4px 0;text-align:center}
+.cele{position:relative;text-align:center;display:grid;gap:12px;padding:10px 0}
+.cele h2{font-size:27px}
+.cele i{font:400 24px/1.3 var(--script);color:var(--mu)}
+.sp{position:absolute;top:40%;color:var(--a);font-size:22px;opacity:0;animation:fl 3.2s ease-in-out infinite}
+@keyframes fl{30%{opacity:1}to{transform:translateY(-50px);opacity:0}}
+textarea{resize:vertical;min-height:72px}.q{display:grid;gap:6px;font-weight:500;font-size:14px}#rd{display:grid;gap:10px;padding-top:10px}.rc{background:var(--lil);border-radius:16px;padding:12px 14px;display:grid;gap:8px}.rc h3{font:600 15px var(--serif)}.rc p:not(.sub){white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sp{opacity:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div><h1 class="logo">Little Reminders</h1><p class="hi" id="hi"></p><p class="date" id="date"></p></div>
+  <div class="chips"><button class="chip" data-act="morning">☀ Morning check-in</button><button class="chip" data-act="night">☾ Night check-in</button></div>
+</header>
+<div class="pills" role="radiogroup" aria-label="Energy level">
+  <button class="pill" role="radio" data-e="high">High Energy</button>
+  <button class="pill" role="radio" data-e="medium">Medium Energy</button>
+  <button class="pill" role="radio" data-e="low">Low Energy</button>
+</div>
+<p class="banner" id="banner" role="status"></p>
+<section class="card lilac"><div class="ch"><h2>Non-negotiables</h2><button class="link" data-act="ednn">Edit</button></div><div id="nn"></div></section>
+<section class="card"><div class="ch"><h2>Elastic habits</h2><button class="link" data-act="edhb">Edit</button></div><div id="hb"></div></section>
+<section class="card"><h2>Today’s main focus</h2><input id="focus" maxlength="120" aria-label="Today’s main focus"></section>
+<details class="card"><summary>Gentle nudges</summary><p class="sub" style="margin-top:6px">Set your times and preview how each reminder sounds for your energy.</p><div id="nd"></div></details>
+<p class="prog" id="prog"></p>
+<details class="card" id="rf"><summary>Today’s reflections</summary><div id="rd"></div></details>
+</main>
+<div class="ov" id="m" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],K='little-reminders-v1',day=()=>new Date().toDateString();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const E={
+high:{n:'High Energy',s:'Ready to go',b:'You’ve got great energy today—channel it into your top priorities!',f:'What’s the one big thing you’ll go after today?'},
+medium:{n:'Medium Energy',s:'Steady',b:'Steady progress counts. Pace yourself and take things one step at a time.',f:'What’s one steady step you’d like to take today?'},
+low:{n:'Low Energy',s:'Gentle day',b:'Low battery isn’t failure. Gentle steps still keep your rhythm alive.',f:'What’s one tiny thing that would feel good today?'}};
+const N={
+high:{morning:'Good morning! Big energy today. What’s your top priority?',midday:'Halfway there. Keep your momentum going on your main focus.',night:'Strong day. Take a moment to celebrate what you pushed through.'},
+medium:{morning:'Good morning. Steady and easy: pick one thing to start with.',midday:'A quick pause. One small step counts right now.',night:'You kept a steady pace today. That’s plenty.'},
+low:{morning:'Good morning. Low battery is okay. One gentle step is enough.',midday:'Soft reminder: water, a stretch, a breath. That counts.',night:'You showed up for yourself today. Rest well, guilt-free.'}};
+const CL={high:'You gave today your best. Rest well, you’ve earned it.',medium:'Steady steps add up. Rest well, you did enough today.',low:'You were gentle with yourself today, and that counts. Rest softly.'};const v=id=>$('#'+id).value.trim();const ta=(id,q,val,ph='')=>`<label class="q">${q}<textarea id="${id}" rows="2" maxlength="400" placeholder="${ph}">${esc(val||'')}</textarea></label>`;function reflect(){const c=(t,r)=>`<div class="rc"><h3>${t}</h3>${r.filter(x=>x[1]).map(x=>`<div><p class="sub">${x[0]}</p><p>${esc(x[1])}</p></div>`).join('')}</div>`,m=S.mo,n=S.ni;$('#rd').innerHTML=(m||n?'':'<p class="empty">Your morning and night check-ins will show up here.</p>')+(m?c('Morning check-in',[['Battery',E[m.e].n],['Grateful for',m.grat],['Showing up by',m.show]]):'')+(n?c('Night check-in',[['What went well',n.well],['What could have been better',n.better],['What I learned today',n.learned]]):'')}
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.nn)S={e:'medium',day:day(),focus:'',mo:null,ni:null,times:{morning:'08:30',midday:'13:00',night:'21:00'},on:{morning:true,midday:true,night:true},
+nn:['Take daily vitamins','Drink 2 glasses of water','Check class/work deadlines'].map(t=>({t,d:0})),
+hb:[['Movement','45-min run or strength workout','20-min brisk walk','5-min gentle stretch'],['Focus / Study','90-min deep work block','30-min review session','Read 2 pages or organize notes'],['Nourishment / Reset','Cook a full balanced meal','Assemble a quick healthy lunch','Make tea & eat a simple snack']].map(([n,h,m,l])=>({n,h,m,l,d:0}))};
+if(S.day!==day()){S.day=day();[...S.nn,...S.hb].forEach(x=>x.d=0);Object.assign(S,{focus:'',mo:null,ni:null})}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const row=(k,i,t,sub,d)=>`<label class="row${d?' done':''}"><input type="checkbox" data-k="${k}" data-i="${i}"${d?' checked':''}><span class="box"></span><span class="txt">${sub?`<small>${sub}</small>`:''}<b>${t}</b></span></label>`;
+function prog(){const n=[...S.nn,...S.hb].filter(x=>x.d).length;$('#prog').textContent=n?`${n} little ${n==1?'thing':'things'} done today ✦`:'Start wherever feels kind.'}
+function render(){
+  const e=S.e,h=new Date().getHours();
+  document.documentElement.dataset.e=e;
+  $('#hi').innerHTML=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(S.mo&&S.mo.show?`<i>Showing up today: ${esc(S.mo.show)}</i>`:'');
+  $('#date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $$('.pill').forEach(p=>p.setAttribute('aria-checked',p.dataset.e==e));
+  $('#banner').textContent=E[e].b;
+  $('#nn').innerHTML=S.nn.map((x,i)=>row('nn',i,esc(x.t),'',x.d)).join('')||'<p class="empty">Add a daily essential with Edit.</p>';
+  $('#hb').innerHTML=S.hb.map((x,i)=>row('hb',i,esc(x[e[0]]),esc(x.n),x.d)).join('')||'<p class="empty">Add a habit with Edit.</p>';
+  $('#focus').placeholder=E[e].f;$('#focus').value=S.focus;reflect();
+  $('#nd').innerHTML=['morning','midday','night'].map(k=>`<div class="nr"><b>${k[0].toUpperCase()+k.slice(1)}</b><input type="time" data-t="${k}" value="${S.times[k]}" aria-label="${k} time"><label><input type="checkbox" data-on="${k}"${S.on[k]?' checked':''}> On</label><p>“${N[e][k]}”</p></div>`).join('');
+  prog();
+}
+function modal(h){const m=$('#m');m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" tabindex="-1">${h}</div>`;m.hidden=false;$('.sheet').focus()}
+const close=()=>{$('#m').hidden=true;$('#m').innerHTML=''};
+function morning(){
+  let pick=S.e;
+  modal(`<h2>How is your battery today?</h2><div class="cards">${Object.keys(E).map(k=>`<button class="ecard" data-e="${k}" aria-pressed="${k==pick}">${E[k].n}<small>${E[k].s}</small></button>`).join('')}</div>${ta('g1','What’s something you’re grateful for?',S.mo&&S.mo.grat)}${ta('g2','How will you show up for yourself today?',S.mo&&S.mo.show)}<button class="btn" id="go">Start my day</button>`);
+  $$('.ecard').forEach(c=>c.onclick=()=>{pick=c.dataset.e;$$('.ecard').forEach(x=>x.setAttribute('aria-pressed',x==c))});
+  $('#go').onclick=()=>{S.e=pick;S.mo={e:pick,grat:v('g1'),show:v('g2')};save();close();render();$('#rf').open=true};
+}
+function night(){
+  
+  modal(`<h2>Night check-in</h2><p class="sub">Be gentle with yourself. Every answer is optional.</p>${ta('q1','What went well?',S.ni&&S.ni.well)}${ta('q2','What could have been better?',S.ni&&S.ni.better,'No judgment. Just a note for future you.')}${ta('q3','What did I learn today?',S.ni&&S.ni.learned)}<button class="btn" id="go">Save my reflection</button>`);
+  
+  $('#go').onclick=()=>{
+    S.ni={well:v('q1'),better:v('q2'),learned:v('q3')};save();render();$('#rf').open=true;
+    modal(`<div class="cele">${[12,32,52,72,88].map((l,i)=>`<span class="sp" style="left:${l}%;animation-delay:${i*.5}s" aria-hidden="true">✦</span>`).join('')}<h2>Thank you for checking in</h2><i>${CL[S.e]}</i><button class="btn" id="ok">Rest well</button></div>`);
+    $('#ok').onclick=close;
+  };
+}
+function edit(k){
+  let d=JSON.parse(JSON.stringify(S[k]));const T={h:'High',m:'Medium',l:'Low'},TE={h:'high',m:'medium',l:'low'};
+  const sync=()=>$$('#m input[data-f]').forEach(i=>d[i.dataset.i][i.dataset.f]=i.value);
+  const draw=()=>{
+    modal(`<h2>${k=='nn'?'Edit non-negotiables':'Edit elastic habits'}</h2><p class="sub">${k=='nn'?'These stay the same at every energy level.':'Write a High, Medium and Low version of each habit.'}</p><div>${d.map((x,i)=>k=='nn'
+      ?`<div class="er" style="margin-bottom:8px"><input data-f="t" data-i="${i}" maxlength="60" placeholder="Daily essential" aria-label="Daily essential" value="${esc(x.t)}"><button class="link" data-del="${i}">Remove</button></div>`
+      :`<div class="eh"><div class="er"><input data-f="n" data-i="${i}" maxlength="40" placeholder="Habit name" aria-label="Habit name" value="${esc(x.n)}"><button class="link" data-del="${i}">Remove</button></div>${['h','m','l'].map(t=>`<label class="tier" data-e="${TE[t]}"><span>${T[t]}</span><input data-f="${t}" data-i="${i}" maxlength="70" placeholder="${T[t]} energy version" value="${esc(x[t])}"></label>`).join('')}</div>`).join('')}</div><button class="ghost" id="add">+ Add ${k=='nn'?'essential':'habit'}</button><div class="acts"><button class="ghost" id="cancel">Cancel</button><button class="btn" id="save">Save changes</button></div>`);
+    $$('[data-del]').forEach(b=>b.onclick=()=>{sync();d.splice(+b.dataset.del,1);draw()});
+    $('#add').onclick=()=>{sync();d.push(k=='nn'?{t:'',d:0}:{n:'',h:'',m:'',l:'',d:0});draw();const f=$$('#m input[data-f]');f[k=='nn'?f.length-1:f.length-4].focus()};
+    $('#cancel').onclick=close;
+    $('#save').onclick=()=>{sync();
+      d=d.filter(x=>(k=='nn'?x.t:x.n).trim());
+      if(k=='hb')d.forEach(x=>{x.h=x.h||x.n;x.m=x.m||x.h;x.l=x.l||x.m});
+      S[k]=d;save();close();render()};
+  };
+  draw();
+}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]'),p=ev.target.closest('.pill');
+  if(p){S.e=p.dataset.e;save();render()}
+  if(b)({morning,night,ednn:()=>edit('nn'),edhb:()=>edit('hb')})[b.dataset.act]();
+  if(ev.target.id=='m')close();
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.dataset.k){S[t.dataset.k][+t.dataset.i].d=+t.checked;t.closest('.row').classList.toggle('done',t.checked);save();prog()}
+  if(t.dataset.t){S.times[t.dataset.t]=t.value;save()}
+  if(t.dataset.on){S.on[t.dataset.on]=t.checked;save()}
+});
+$('#focus').oninput=e=>{S.focus=e.target.value;save()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+render();
+</script>
+</body>
+</html>
